@@ -1,0 +1,489 @@
+/* ================================================================== */
+/*  AquaHealth 3.0 — Oceanic Glassmorphism & Fluid Motion Styles      */
+/*  Separated Role Views (Guest, Member, Admin) + Tactile Animations  */
+/* ================================================================== */
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Animated Oceanic Mesh Background ─────────────────────────────── */
+.ocean-mesh-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(160deg, #f0f9ff 0%, #f8fafc 45%, #f0fdfa 100%);
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.mesh-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(75px);
+    opacity: 0.55;
+    will-change: transform;
+}
+
+.mesh-orb-1 {
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.25) 0%, rgba(14, 165, 233, 0) 70%);
+    top: -120px;
+    left: -100px;
+    animation: orbDrift1 16s ease-in-out infinite alternate;
+}
+
+.mesh-orb-2 {
+    width: 520px;
+    height: 520px;
+    background: radial-gradient(circle, rgba(20, 184, 166, 0.22) 0%, rgba(20, 184, 166, 0) 70%);
+    bottom: -140px;
+    right: -120px;
+    animation: orbDrift2 18s ease-in-out infinite alternate;
+}
+
+.mesh-orb-3 {
+    width: 360px;
+    height: 360px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, rgba(56, 189, 248, 0) 70%);
+    top: 40%;
+    left: 55%;
+    animation: orbDrift1 22s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes orbDrift1 {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(45px, 35px) scale(1.1); }
+}
+
+@keyframes orbDrift2 {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-40px, -30px) scale(1.08); }
+}
+
+/* ── Glassmorphism Surfaces ───────────────────────────────────────── */
+.glass-card {
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(226, 232, 240, 0.85);
+    box-shadow: 0 10px 30px -8px rgba(15, 23, 42, 0.06), 0 4px 12px -4px rgba(2, 132, 199, 0.04);
+}
+
+.glass-nav {
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+/* ── Welcome Gate Animations ──────────────────────────────────────── */
+.welcome-gate-exit {
+    opacity: 0 !important;
+    transform: scale(1.03);
+    filter: blur(8px);
+    transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.45s ease;
+    pointer-events: none;
+}
+
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50%      { transform: translateY(-7px); }
+}
+
+@keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.25), 0 8px 25px -5px rgba(2, 132, 199, 0.25); }
+    50%      { box-shadow: 0 0 0 10px rgba(2, 132, 199, 0), 0 12px 32px -4px rgba(13, 148, 136, 0.35); }
+}
+
+.animate-float-slow {
+    animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.welcome-emblem-glow {
+    animation: glowPulse 3.2s ease-in-out infinite;
+}
+
+/* ── Staggered Page & View Entrance Animations ────────────────────── */
+@keyframes viewFadeScale {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-18px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes spinnerRotate {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes dotFlashing {
+    0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
+    40%           { opacity: 1;    transform: scale(1.2); }
+}
+
+.view-enter {
+    animation: viewFadeScale 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-up {
+    animation: slideUpFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.stagger-1 { animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
+.stagger-2 { animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
+.stagger-3 { animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.19s both; }
+.stagger-4 { animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both; }
+
+/* ── Tactile Button & Card Micro-interactions ─────────────────────── */
+.btn-tactile {
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.btn-tactile:hover {
+    transform: translateY(-2px);
+}
+
+.btn-tactile:active {
+    transform: translateY(1px) scale(0.97);
+}
+
+.btn-primary-glow {
+    background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+    color: #ffffff;
+    box-shadow: 0 6px 18px -3px rgba(2, 132, 199, 0.38), 0 2px 6px -1px rgba(13, 148, 136, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.btn-primary-glow:hover {
+    background: linear-gradient(135deg, #0369a1 0%, #0f766e 100%);
+    box-shadow: 0 10px 24px -3px rgba(2, 132, 199, 0.45), 0 4px 12px -2px rgba(13, 148, 136, 0.28);
+    transform: translateY(-2.5px);
+}
+
+.btn-secondary-glow {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+}
+
+.btn-secondary-glow:hover {
+    background-color: #f8fafc;
+    border-color: #0284c7;
+    color: #0284c7;
+    box-shadow: 0 6px 14px -3px rgba(2, 132, 199, 0.14);
+}
+
+.card-hover-lift {
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.25s ease;
+}
+
+.card-hover-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px -10px rgba(15, 23, 42, 0.09), 0 6px 14px -4px rgba(2, 132, 199, 0.07);
+    border-color: rgba(186, 230, 253, 0.95);
+}
+
+/* Icon Micro-animations */
+.btn-tactile:hover .icon-rotate {
+    transform: rotate(-180deg);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-tactile:hover .icon-nudge {
+    transform: translateX(3px);
+    transition: transform 0.25s ease;
+}
+.btn-tactile:hover .icon-fly {
+    transform: translate(2px, -2px);
+    transition: transform 0.25s ease;
+}
+
+/* ── Drop Zone ────────────────────────────────────────────────────── */
+.drop-zone {
+    border: 2px dashed #cbd5e1;
+    background: linear-gradient(180deg, rgba(248, 250, 252, 0.85) 0%, rgba(240, 249, 255, 0.55) 100%);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.drop-zone:hover,
+.drop-zone.drag-over {
+    border-color: #0284c7;
+    background: linear-gradient(180deg, rgba(240, 249, 255, 0.95) 0%, rgba(204, 251, 241, 0.45) 100%);
+    box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.1);
+}
+
+/* ── Circular SVG Gauge ───────────────────────────────────────────── */
+.gauge-svg {
+    transform: rotate(-90deg);
+}
+.gauge-bg {
+    stroke: #e2e8f0;
+}
+.gauge-progress {
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Loading Spinner & Typing Dots ────────────────────────────────── */
+.custom-spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid #e0f2fe;
+    border-top-color: #0284c7;
+    border-right-color: #0d9488;
+    border-radius: 50%;
+    animation: spinnerRotate 0.85s linear infinite;
+}
+
+.typing-dot {
+    animation: dotFlashing 1.3s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.18s; }
+.typing-dot:nth-child(3) { animation-delay: 0.36s; }
+
+/* ── Sidebar & Tab Navigation Active States ───────────────────────── */
+.nav-tab-btn {
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-tab-btn.active {
+    background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.32);
+}
+
+.admin-nav-btn {
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.admin-nav-btn.active {
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.12) 0%, rgba(13, 148, 136, 0.12) 100%);
+    color: #0369a1;
+    border-color: rgba(186, 230, 253, 0.9);
+    font-weight: 700;
+}
+
+/* ── Step Lists & Quick Prompt Chips ──────────────────────────────── */
+.step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 0.85rem;
+    background-color: #f8fafc;
+    border: 1px solid #f1f5f9;
+    transition: all 0.2s ease;
+}
+
+.step-item:hover {
+    background-color: #f0f9ff;
+    border-color: #e0f2fe;
+}
+
+.step-number {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+}
+
+.step-text {
+    line-height: 1.55;
+    color: #334155;
+}
+
+.quick-btn {
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.quick-btn:hover {
+    background-color: #f0f9ff;
+    border-color: #7dd3fc;
+    color: #0369a1;
+    transform: translateY(-1.5px);
+}
+
+/* ── Chat Bubbles ─────────────────────────────────────────────────── */
+.chat-bubble-user {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    border-radius: 1.25rem 1.25rem 0.25rem 1.25rem;
+    padding: 0.75rem 1rem;
+    margin-left: 2.5rem;
+    box-shadow: 0 2px 8px rgba(2, 132, 199, 0.22);
+}
+
+.chat-bubble-bot {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    border-radius: 1.25rem 1.25rem 1.25rem 0.25rem;
+    padding: 0.85rem 1.15rem;
+    margin-right: 2rem;
+    line-height: 1.6;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+/* ── Modals ───────────────────────────────────────────────────────── */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    transition: opacity 0.25s ease;
+}
+
+.modal-content {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.22);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.modal-close-btn {
+    padding: 0.4rem;
+    border-radius: 0.75rem;
+    color: #94a3b8;
+    transition: all 0.2s ease;
+}
+.modal-close-btn:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+/* ── History Card ─────────────────────────────────────────────────── */
+.history-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1.15rem;
+    padding: 0.875rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.history-card:hover {
+    background-color: #f8fafc;
+    border-color: #0284c7;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px -4px rgba(15, 23, 42, 0.08);
+}
+
+/* ── Toast Notifications ──────────────────────────────────────────── */
+.toast-item {
+    animation: toastSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    backdrop-filter: blur(12px);
+}
+
+/* ── Subtle Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ── Formal Medical / Farm PDF Print Template (A4 Format) ────────── */
+@media screen {
+    #print-report-container {
+        display: none !important;
+    }
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #welcome-gate, #app-shell, #auth-modal, #correction-modal,
+    #history-modal, #encyclopedia-modal, #toast-container, .no-print {
+        display: none !important;
+    }
+
+    #print-report-container, #print-report-container * {
+        visibility: visible;
+    }
+
+    #print-report-container {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 15mm;
+        background: #ffffff;
+        color: #0f172a;
+        font-family: 'Inter', -apple-system, sans-serif;
+        box-sizing: border-box;
+    }
+
+    @page {
+        size: A4 portrait;
+        margin: 10mm;
+    }
+}

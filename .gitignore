@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+
+# Environment & Local Database
+.env
+.env.local
+*.db
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+
+# Uploaded runtime files
+backend/uploads/detections/*
+!backend/uploads/detections/.gitkeep
+
+# Large model file (>100MB GitHub limit)
+backend/model_assets/dropsy_model.h5
+
+# OS
+.DS_Store
+Thumbs.db

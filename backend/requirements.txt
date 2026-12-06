@@ -1,0 +1,27 @@
+# AquaHealth Backend — Python Dependencies
+# ==========================================
+# Install with:  pip install -r requirements.txt
+
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+
+# Data validation (bundled with FastAPI, pinned for reproducibility)
+pydantic==2.10.4
+
+# Image handling
+Pillow==11.1.0
+
+# Multipart form parsing (required by FastAPI for file uploads)
+python-multipart==0.0.20
+
+# ──────────────────────────────────────────────────────────────────
+# TODO: Uncomment ONE of the following when you integrate your model
+# ──────────────────────────────────────────────────────────────────
+# TensorFlow / Keras
+# tensorflow==2.18.0
+
+# — OR — PyTorch (CPU-only; use the CUDA variant for GPU)
+# torch==2.5.1
+# torchvision==0.20.1
+# ──────────────────────────────────────────────────────────────────
